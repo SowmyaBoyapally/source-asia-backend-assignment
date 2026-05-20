@@ -155,8 +155,6 @@ Returns paginated lightweight product list.
 
 ### Performance Design
 
-### Performance Design
-
 The list endpoint intentionally does NOT return full `image_urls` or `video_urls` arrays to avoid loading and serializing large media collections.
 
 The product list endpoint (`GET /products`) is intentionally designed to return only lightweight metadata:
