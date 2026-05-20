@@ -31,6 +31,15 @@ func HandleRequest(c *gin.Context) {
 		return
 	}
 
+	if req.Payload == nil {
+
+		c.JSON(http.StatusBadRequest, gin.H{
+			"error": "payload is required",
+		})
+
+		return
+	}
+
 	allowed := services.AllowRequest(req.UserID)
 
 	if !allowed {
