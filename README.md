@@ -157,6 +157,25 @@ Returns paginated lightweight product list.
 
 The list endpoint intentionally does NOT return full image_urls or video_urls arrays to avoid loading and serializing large media collections.
 
+The product list endpoint (GET /products) is intentionally designed to return only lightweight metadata:
+
+id
+name
+sku
+image_count
+video_count
+
+It does not return full image_urls or video_urls arrays.
+
+This ensures the API remains efficient even when storing large numbers of media URLs (for example, 1,000 products with 10+ images each).
+
+The full media arrays are returned only in the detail endpoint:
+
+GET /products/{id}
+
+This separation prevents unnecessary loading and serialization of large media collections for list views.
+
+
 ---
 
 ## GET /products/{id}
